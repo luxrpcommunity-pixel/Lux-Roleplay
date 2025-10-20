@@ -1,0 +1,281 @@
+/* ========================================================== */
+/* LUX ROLEPLAY — WHITELIST (Tema Neon Black 2025)            */
+/* ========================================================== */
+
+/* Fundo e Estrutura Principal */
+.body-whitelist {
+    background: radial-gradient(circle at top left, #0f0f0f 40%, #050505 100%);
+    color: #fff;
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    margin: 0;
+    padding: 40px 10px;
+    overflow-x: hidden;
+}
+
+.background-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: url("../img/bg.png") center/cover no-repeat;
+    filter: blur(5px) brightness(0.3);
+    z-index: -1;
+}
+
+.whitelist-container {
+    width: 100%;
+    max-width: 800px;
+    position: relative;
+}
+
+/* ========================================================== */
+/* Botão Voltar */
+.btn-back {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: #00ff88;
+    text-decoration: none;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid #00ff88;
+    padding: 10px 18px;
+    border-radius: 30px;
+    transition: all 0.3s;
+    font-weight: 600;
+}
+.btn-back:hover {
+    background: #00ff88;
+    color: #0c0c0c;
+}
+
+/* ========================================================== */
+/* Box Glassy Genérico */
+.whitelist-box {
+    background: rgba(20, 20, 20, 0.8);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 14px;
+    padding: 40px 35px;
+    margin-top: 80px;
+    text-align: center;
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.1);
+    animation: fadeIn 0.4s ease-in-out;
+}
+.whitelist-box h2 {
+    color: #00ff88;
+    font-size: 1.8em;
+    margin-bottom: 10px;
+}
+.whitelist-box p {
+    color: #ccc;
+    line-height: 1.6;
+}
+
+/* ========================================================== */
+/* Login Necessário */
+#whitelist-login-required {
+    border: 2px solid #00ff88;
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.2);
+}
+#whitelist-login-required .btn-primary {
+    background: linear-gradient(90deg, #00ff88, #2affc8);
+    color: #0a0a0a;
+    font-weight: bold;
+}
+#whitelist-login-required .btn-primary:hover {
+    box-shadow: 0 0 15px #00ff88;
+}
+
+/* ========================================================== */
+/* Inputs */
+.input-group {
+    margin: 25px 0;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+.input-group input {
+    background: rgba(10, 10, 10, 0.8);
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    padding: 14px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1em;
+    transition: all 0.3s;
+}
+.input-group input:focus {
+    border-color: #00ff88;
+    box-shadow: 0 0 10px rgba(0, 255, 136, 0.3);
+    outline: none;
+}
+
+/* ========================================================== */
+/* Botões */
+.btn-primary, .btn-secondary, .btn-next, .btn-control, .btn-record, .btn-whatsapp {
+    border: none;
+    border-radius: 8px;
+    font-weight: 600;
+    cursor: pointer;
+    padding: 12px 25px;
+    transition: all 0.3s;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+.btn-primary {
+    background: linear-gradient(90deg, #00ff88, #2affc8);
+    color: #0a0a0a;
+}
+.btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
+}
+.btn-secondary {
+    background: #222;
+    color: #fff;
+}
+.btn-secondary:hover {
+    background: #333;
+}
+.btn-record {
+    background: #e74c3c;
+    color: #fff;
+}
+.btn-next {
+    background: #0099ff;
+    color: #fff;
+}
+.btn-control {
+    background: #f39c12;
+    color: #fff;
+}
+.btn-whatsapp {
+    background: #25d366;
+    color: #fff;
+    font-size: 1.1em;
+}
+.btn-whatsapp:hover {
+    background: #1ea856;
+}
+
+/* ========================================================== */
+/* Quiz e Perguntas */
+.whitelist-quiz {
+    background: rgba(20, 20, 20, 0.85);
+    border-radius: 14px;
+    border: 1px solid rgba(0, 255, 136, 0.3);
+    padding: 35px;
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.1);
+}
+
+.quiz-progress-bar {
+    background: rgba(255, 255, 255, 0.1);
+    height: 8px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+.progress-fill {
+    background: linear-gradient(90deg, #00ff88, #2affc8);
+    height: 100%;
+    width: 0%;
+    transition: width 0.4s ease;
+}
+.quiz-status {
+    font-size: 0.9em;
+    color: #aaa;
+    text-align: right;
+}
+.quiz-question-card {
+    background: #111;
+    border-left: 5px solid #00ff88;
+    border-radius: 10px;
+    padding: 25px;
+    margin-top: 25px;
+}
+.quiz-question-card h3 {
+    color: #00ff88;
+}
+.quiz-question-card p {
+    color: #ddd;
+}
+
+/* ========================================================== */
+/* Microfone */
+.microphone-status-area {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 15px;
+}
+.mic-icon-box {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+#mic-icon {
+    font-size: 2em;
+    color: #bbb;
+}
+.recording #mic-icon {
+    color: #e74c3c;
+    animation: pulse 1s infinite alternate;
+}
+#mic-status {
+    color: #ccc;
+}
+#timer {
+    color: #00ff88;
+    font-weight: bold;
+}
+@keyframes pulse {
+    from { opacity: 1; transform: scale(1); }
+    to { opacity: 0.6; transform: scale(1.05); }
+}
+
+/* ========================================================== */
+/* Fim da Whitelist */
+#whitelist-end {
+    border: 2px solid #00ff88;
+    box-shadow: 0 0 25px rgba(0, 255, 136, 0.3);
+}
+#whitelist-end h2 {
+    color: #00ff88;
+}
+#final-status {
+    color: #25d366;
+    font-weight: bold;
+}
+
+/* ========================================================== */
+/* Animação */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ========================================================== */
+/* Responsividade */
+@media (max-width: 768px) {
+    .whitelist-box {
+        padding: 25px 20px;
+    }
+    .quiz-question-card {
+        padding: 18px;
+    }
+    .microphone-status-area {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+}

@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ - Lux Roleplay</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        /* Estilos específicos para a página de FAQ */
+        .faq-section {
+            padding: 3rem 0;
+            margin-top: 2rem;
+        }
+        .faq-section h2 {
+            color: var(--primary-color);
+            font-size: 2.2rem;
+            margin-bottom: 2rem;
+            text-align: center;
+        }
+        
+        .faq-item {
+            background: var(--secondary-color);
+            padding: 20px 30px;
+            border-radius: 8px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 10px var(--shadow-dark);
+            border-left: 5px solid var(--primary-color);
+        }
+
+        .faq-question {
+            font-weight: 600;
+            color: var(--text-color);
+            font-size: 1.1rem;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .faq-question i {
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.4s ease-out, padding 0.4s ease-out;
+            padding: 0 0;
+            color: var(--text-color);
+            opacity: 0.8;
+            margin-top: 10px;
+        }
+        
+        /* Classe para mostrar a resposta (usada com JavaScript) */
+        .faq-answer.active {
+            max-height: 500px; /* Valor grande o suficiente para o conteúdo */
+            padding-top: 15px;
+        }
+
+        .faq-question.active i {
+            transform: rotate(180deg);
+        }
+    </style>
+</head>
+<body>
+    <!-- HEADER REUTILIZADO -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo.png" alt="Logo Lux Roleplay" class="header-logo"> 
+            </div>
+            <nav>
+                <ul>
+                    <a href="perfil.html">
+                            <i class="fas fa-user-circle"></i> Perfil
+                        </a>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="forum.html"><i class="fas fa-comments"></i> Fórum</a></li>
+                    <li><a href="loja.html"><i class="fas fa-box-open"></i> Loja</a></li>
+                    <li><a href="regras.html"><i class="fas fa-info-circle"></i> Regras</a></li>
+                    <li><a href="novato.html"><i class="fas fa-book"></i> Guia</a></li>
+                    <li><a href="faccoes.html"><i class="fas fa-shield-alt"></i> Facções</a></li>
+                    <li><a href="sobre.html"><i class="fas fa-envelope"></i> Sobre</a></li>
+                    <li class="nav-login">
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <section class="faq-section">
+            <div class="container">
+                <h2>Perguntas Frequentes (FAQ)</h2>
+
+                <!-- Item 1 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleAnswer(this)">
+                        <span>Como eu começo a jogar no servidor?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Você precisa primeiro acessar a **Whitelist** (link no menu principal). Após ser aprovado e ter o MTA instalado, basta usar o endereço `mtasa://seu-ip-aqui:22003` para se conectar. Lembre-se de ler o Guia para Novatos!</p>
+                    </div>
+                </div>
+
+                <!-- Item 2 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleAnswer(this)">
+                        <span>Preciso de algum modpack ou arquivo extra?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Nosso servidor utiliza apenas mods leves e otimizados que são baixados automaticamente ao conectar. Não é necessário instalar nenhum modpack manualmente.</p>
+                    </div>
+                </div>
+
+                <!-- Item 3 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleAnswer(this)">
+                        <span>Quais são os horários de pico do servidor?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Geralmente, o servidor tem mais jogadores ativos após as 18h nos dias de semana e o dia inteiro nos finais de semana. Consulte o Discord para ver o status em tempo real.</p>
+                    </div>
+                </div>
+                
+                <!-- Item 4 -->
+                <div class="faq-item">
+                    <div class="faq-question" onclick="toggleAnswer(this)">
+                        <span>Como faço para reportar um bug ou um jogador?</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                    <div class="faq-answer">
+                        <p>Todos os reports e denúncias devem ser feitos diretamente no nosso servidor oficial do Discord, na seção de tickets. Forneça o máximo de evidências possível (vídeos, prints) para que a administração possa analisar rapidamente.</p>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+    
+    <script>
+        // Função JavaScript para toggle da FAQ (efeito acordeão)
+        function toggleAnswer(element) {
+            const answer = element.nextElementSibling;
+            const icon = element.querySelector('i');
+            
+            // Remove a classe 'active' de todas as outras respostas abertas
+            document.querySelectorAll('.faq-answer.active').forEach(item => {
+                if (item !== answer) {
+                    item.classList.remove('active');
+                    item.previousElementSibling.querySelector('i').classList.remove('active');
+                }
+            });
+
+            // Toggle na resposta clicada
+            answer.classList.toggle('active');
+            icon.classList.toggle('active');
+        }
+    </script>
+
+    <!-- NOVO FOOTER (para consistência com a index) -->
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column brand-info">
+                    <div class="logo">
+                        <i class="fas fa-gem"></i> 
+                        <h3>Lux Roleplay</h3>
+                    </div>
+                    <p>Mergulhe em uma experiência de roleplay única e construa sua história.</p>
+                </div>
+                <div class="footer-column">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="forum.html">Fórum</a></li>
+                        <li><a href="regras.html">Regras</a></li>
+                        <li><a href="faccoes.html">Facções</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Suporte Legal</h4>
+                    <ul>
+                        <li><a href="termos.html">Termos de Serviço</a></li>
+                        <li><a href="privacidade.html">Política de Privacidade</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="sobre.html">Fale Conosco</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column connect-info-col">
+                    <h4>Conecte-se</h4>
+                    <div class="social-links-list">
+                        <a href="URL_DISCORD" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+                        <a href="URL_YOUTUBE" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+                        <a href="URL_INSTAGRAM" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+                    </div>
+                    <p class="mtasa-ip">
+                        <i class="fas fa-server"></i> IP: mtasa://seu-ip-aqui:22003
+                    </p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 Lux Roleplay. Todos os direitos reservados. | Conteúdo protegido pela Lei nº 9.610/98.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

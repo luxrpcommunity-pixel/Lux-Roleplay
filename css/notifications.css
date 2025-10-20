@@ -1,0 +1,101 @@
+/* ========================================================================= */
+/* --- ESTILOS GERAIS PARA NOTIFICAÇÕES (TOAST/FLUTUANTE) --- */
+/* ========================================================================= */
+
+/* Container que mantém todas as notificações */
+#notification-container {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 10000; /* Garante que fique acima de tudo */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.notification {
+    padding: 15px 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    color: white;
+    font-weight: 600;
+    opacity: 0; /* Começa invisível para animação */
+    transform: translateX(100%);
+    transition: all 0.5s cubic-bezier(0.68, -0.55, 0.265, 1.55); /* Efeito de slide e bounce */
+    min-width: 250px;
+    max-width: 350px;
+    display: flex;
+    align-items: center;
+}
+
+/* Classe para mostrar a notificação com a animação */
+.notification.show {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+.notification i {
+    font-size: 1.2em;
+    margin-right: 15px;
+}
+
+/* Botão de fechar (X) */
+.notification-close {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 1.2em;
+    cursor: pointer;
+    margin-left: auto;
+    opacity: 0.8;
+    transition: opacity 0.2s;
+}
+
+.notification-close:hover {
+    opacity: 1;
+}
+
+/* ========================================================================= */
+/* --- ESTILOS POR TIPO DE NOTIFICAÇÃO --- */
+/* ========================================================================= */
+
+/* SUCESSO (Verde do tema) */
+.notification.success {
+    background-color: var(--primary-color); /* Assumindo um verde forte */
+    color: #111; /* Texto escuro para contrastar */
+    border-left: 5px solid #00ff80;
+}
+
+/* ERRO (Vermelho de perigo) */
+.notification.error {
+    background-color: #cc3333;
+    border-left: 5px solid #ff4d4d;
+}
+
+/* AVISO (Amarelo/Laranja) */
+.notification.warning {
+    background-color: #ffaa00;
+    color: #111; /* Texto escuro para contrastar */
+    border-left: 5px solid #ffcc00;
+}
+
+/* INFORMAÇÃO (Azul do tema escuro) */
+.notification.info {
+    background-color: #333652; /* Um azul mais escuro */
+    border-left: 5px solid #5865F2; /* Cor Discord/Info */
+}
+
+/* ========================================================================= */
+/* --- RESPONSIVIDADE --- */
+/* ========================================================================= */
+@media (max-width: 600px) {
+    #notification-container {
+        top: 10px;
+        right: 10px;
+        left: 10px; /* Expande para toda a largura em telas pequenas */
+    }
+
+    .notification {
+        max-width: 100%;
+    }
+}

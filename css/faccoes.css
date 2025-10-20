@@ -1,0 +1,257 @@
+/*
+ * Cores de Exemplo (Certifique-se de que estão definidas em global.css)
+ * --primary-color: Sua cor de destaque (ex: #00ff99 ou #ff00ff)
+ * --secondary-color: Fundo dos cards (ex: #1a1a2e)
+ * --text-color: Cor principal do texto (ex: #ffffff)
+ * --shadow-dark: Sombra mais intensa (ex: rgba(0, 0, 0, 0.7))
+ * --hover-color: Sua cor de hover (ex: #00cc80)
+*/
+
+/* ==================================== */
+/* 1. SEÇÃO PRINCIPAL (GRID) */
+/* ==================================== */
+
+.faccoes-section {
+    /* Layout Grid: exibe 3 ou mais colunas em telas grandes */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 40px; /* Espaçamento entre os cards */
+    padding: 60px 0;
+    justify-items: center;
+    max-width: 1200px; /* Limita a largura em telas muito grandes */
+    margin: 0 auto;
+}
+
+/* Ajusta o título e subtítulo para ocupar a largura total do grid */
+.faccoes-section .section-title,
+.faccoes-section .section-subtitle {
+    grid-column: 1 / -1; 
+    text-align: center;
+    margin-bottom: 5px;
+}
+
+.section-title {
+    font-size: 3.2em;
+    color: var(--text-color);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    /* Glow sutil na cor do texto para efeito futurista */
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.3); 
+}
+
+.section-subtitle {
+    font-size: 1.1em;
+    color: #aaa;
+    margin-bottom: 40px;
+}
+
+/* ==================================== */
+/* 2. BANNER DE DESTAQUE (HERO) */
+/* ==================================== */
+
+.faccoes-hero {
+    /* ⚠️ TROQUE A URL ABAIXO pela sua imagem de banner */
+    background-image: url('img/banner-faccoes.jpg'); 
+    background-size: cover;
+    background-position: center;
+    height: 350px; 
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    margin: 40px 0;
+    border-radius: 15px;
+    position: relative;
+    overflow: hidden;
+    /* Borda sutil neon na cor primária */
+    border: 2px solid rgba(var(--primary-color), 0.5); 
+}
+
+/* Overlay Escuro com Desfoque */
+.faccoes-hero::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.7); 
+    backdrop-filter: blur(2px); 
+    z-index: 5;
+}
+
+.faccoes-hero h1, .faccoes-hero p {
+    position: relative; 
+    color: var(--text-color);
+    z-index: 10;
+}
+
+.faccoes-hero h1 {
+    font-size: 3.5em;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    /* Glow Forte na sua cor primária */
+    text-shadow: 0 0 15px var(--primary-color), 0 0 5px var(--primary-color); 
+}
+
+.faccoes-hero p {
+    font-size: 1.3em;
+    font-style: italic;
+    color: #ccc;
+}
+
+
+/* ==================================== */
+/* 3. CARTÕES DE FACÇÃO (ITEM) */
+/* ==================================== */
+
+.faccao-item {
+    background-color: var(--secondary-color);
+    padding: 3rem;
+    border-radius: 12px;
+    /* Sombra inicial */
+    box-shadow: 0 8px 16px var(--shadow-dark); 
+    text-align: center;
+    width: 100%;
+    transition: 
+        transform 0.4s ease, 
+        box-shadow 0.4s ease,
+        border 0.4s ease;
+    
+    position: relative;
+    overflow: hidden;
+    /* Borda sutil na cor primária para um visual "ligado" */
+    border: 1px solid rgba(var(--primary-color), 0.2); 
+}
+
+/* Efeito de Background Imagem */
+.faccao-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    opacity: 0.08; /* Opacidade baixa para a imagem de fundo */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    transition: opacity 0.4s ease;
+    z-index: 0;
+    /* Faz o fundo parecer um pouco distante */
+    transform: scale(1.05); 
+}
+
+/* ⚠️ Adicione as URLs das suas imagens de fundo aqui */
+.criminal-bg::after {
+    background-image: url('img/criminal-bg.png');
+}
+
+.policia-bg::after {
+    background-image: url('img/policia-bg.png'); 
+}
+
+.emergencia-bg::after {
+    background-image: url('img/emergencia-bg.png'); 
+}
+
+/* Garante que o texto fique sobre a imagem de fundo */
+.faccao-item * {
+    position: relative;
+    z-index: 1; 
+}
+
+/* Animação Hover: Glow e Zoom */
+.faccao-item:hover {
+    transform: translateY(-8px); 
+    /* Efeito Neon/Glow usando a sua cor primária */
+    box-shadow: 0 0 35px rgba(var(--primary-color), 0.8), 0 0 10px rgba(0, 0, 0, 0.9); 
+    /* Borda acende com a sua cor primária */
+    border: 1px solid var(--primary-color); 
+}
+
+.faccao-item:hover::after {
+    opacity: 0.15; /* Imagem de fundo fica um pouco mais visível no hover */
+}
+
+
+/* Ícones */
+.faccao-item i {
+    font-size: 4em; /* Ícone maior */
+    color: var(--primary-color); 
+    margin-bottom: 25px;
+    /* Adiciona o efeito neon/glow ao ícone */
+    text-shadow: 
+        0 0 8px var(--primary-color),
+        0 0 20px rgba(255, 255, 255, 0.4); 
+}
+
+/* Título do Card */
+.faccao-item h3 {
+    color: var(--text-color);
+    font-size: 2em;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.faccao-item p {
+    color: #ccc;
+    line-height: 1.6;
+    margin-bottom: 30px; /* Mais espaço antes do botão */
+    min-height: 60px; /* Garante que todos os cards tenham altura mínima semelhante */
+}
+
+/* Botão */
+.btn-faccao {
+    background-color: var(--primary-color);
+    /* Garante contraste. Use #000 se sua cor primária for clara. */
+    color: #000; 
+    padding: 14px 35px;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4); 
+    display: inline-block;
+}
+
+.btn-faccao:hover {
+    background-color: var(--hover-color);
+    transform: scale(1.05);
+    /* Aumenta o brilho do botão */
+    box-shadow: 0 0 20px var(--primary-color), 0 4px 15px rgba(0, 0, 0, 0.6); 
+}
+
+/* ==================================== */
+/* 4. RESPONSIVIDADE (Opcional, mas importante) */
+/* ==================================== */
+
+@media (max-width: 768px) {
+    .faccoes-section {
+        grid-template-columns: 1fr; /* Apenas 1 coluna em telas menores */
+        padding: 30px 20px;
+    }
+
+    .faccoes-hero {
+        height: 250px;
+    }
+
+    .faccoes-hero h1 {
+        font-size: 2.5em;
+    }
+
+    .faccao-item {
+        padding: 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .section-title {
+        font-size: 2.5em;
+    }
+}

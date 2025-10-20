@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fórum - Lux Roleplay</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/forum.css">
+    <link rel="stylesheet" href="css/notifications.css"> 
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo.png" alt="Logo Lux Roleplay" class="header-logo"> 
+            </div>
+            <nav>
+                <ul>
+                    <a href="perfil.html">
+                            <i class="fas fa-user-circle"></i> Perfil
+                        </a>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="forum.html"><i class="fas fa-comments"></i> Fórum</a></li>
+                    <li><a href="loja.html"><i class="fas fa-box-open"></i> Loja</a></li>
+                    <li><a href="regras.html"><i class="fas fa-info-circle"></i> Regras</a></li>
+                    <li><a href="novato.html"><i class="fas fa-book"></i> Guia</a></li>
+                    <li><a href="faccoes.html"><i class="fas fa-shield-alt"></i> Facções</a></li>
+                    <li><a href="sobre.html"><i class="fas fa-envelope"></i> Sobre</a></li>
+                    <li class="nav-login">
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section class="forum-section">
+            <h2 class="section-title">Fórum da Comunidade</h2>
+            <p class="section-subtitle">Aqui você encontra discussões, anúncios e pode interagir com outros jogadores.</p>
+
+            <div class="forum-action-bar">
+                <p>Para enviar denúncias e sugestões, você precisa estar logado.</p>
+                <a href="perfil.html" class="btn-primary-action"><i class="fas fa-user-lock"></i> Entrar / Criar Conta</a>
+            </div>
+
+            <h3 class="forum-section-heading"><i class="fas fa-gavel"></i> Ações da Comunidade</h3>
+            
+            <div class="forum-category" id="denuncias">
+                <div class="category-header">
+                    <i class="fas fa-bug"></i>
+                    <h3>Denúncias de Jogadores / Hacks</h3>
+                </div>
+                <div class="category-description">
+                    <p>Use esta seção para reportar infrações de regras ou uso de software de terceiros. **É OBRIGATÓRIO fornecer provas (vídeo/imagem).**</p>
+                </div>
+                <div class="category-meta">
+                    <span class="posts-count"><i class="fas fa-file-alt"></i> 100 Denúncias</span>
+                    <span class="last-post"><i class="fas fa-clock"></i> Última postagem: Há 30 minutos</span>
+                </div>
+            </div>
+
+            <div class="forum-category" id="sugestoes">
+                <div class="category-header">
+                    <i class="fas fa-lightbulb"></i>
+                    <h3>Ideias e Sugestões</h3>
+                </div>
+                <div class="category-description">
+                    <p>Compartilhe suas ideias para melhorias no servidor, novos sistemas ou balanceamento de facções.</p>
+                </div>
+                <div class="category-meta">
+                    <span class="posts-count"><i class="fas fa-file-alt"></i> 55 Tópicos</span>
+                    <span class="last-post"><i class="fas fa-clock"></i> Última postagem: Ontem</span>
+                </div>
+            </div>
+
+            <h3 class="forum-section-heading"><i class="fas fa-globe"></i> Geral</h3>
+
+            <div class="forum-category">
+                <div class="category-header">
+                    <i class="fas fa-bullhorn"></i>
+                    <h3>Anúncios Oficiais</h3>
+                </div>
+                <div class="category-description">
+                    <p>Fique por dentro de todas as novidades e eventos do servidor. Leia as regras e anúncios importantes da staff.</p>
+                </div>
+                <div class="category-meta">
+                    <span class="posts-count"><i class="fas fa-file-alt"></i> 10 Tópicos</span>
+                    <span class="last-post"><i class="fas fa-clock"></i> Última postagem: 10 de Setembro</span>
+                </div>
+            </div>
+
+            <div class="forum-category">
+                <div class="category-header">
+                    <i class="fas fa-book"></i>
+                    <h3>Aplicações de Facções</h3>
+                </div>
+                <div class="category-description">
+                    <p>Envie sua aplicação para entrar nas facções oficiais do servidor, como a polícia ou serviços de emergência.</p>
+                </div>
+                <div class="category-meta">
+                    <span class="posts-count"><i class="fas fa-file-alt"></i> 25 Tópicos</span>
+                    <span class="last-post"><i class="fas fa-clock"></i> Última postagem: 18 de Setembro</span>
+                </div>
+            </div>
+
+            <div class="forum-category">
+                <div class="category-header">
+                    <i class="fas fa-question-circle"></i>
+                    <h3>Dúvidas e Ajuda</h3>
+                </div>
+                <div class="category-description">
+                    <p>Precisa de ajuda com o servidor? Envie sua dúvida aqui e a comunidade irá te auxiliar.</p>
+                </div>
+                <div class="category-meta">
+                    <span class="posts-count"><i class="fas fa-file-alt"></i> 40 Tópicos</span>
+                    <span class="last-post"><i class="fas fa-clock"></i> Última postagem: Hoje, 15:30</span>
+                </div>
+            </div>
+            
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-column brand-info">
+                    <div class="logo">
+                        <i class="fas fa-gem"></i> 
+                        <h3>Lux Roleplay</h3>
+                    </div>
+                    <p>Mergulhe em uma experiência de roleplay única e construa sua história.</p>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Navegação</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="forum.html">Fórum</a></li>
+                        <li><a href="regras.html">Regras</a></li>
+                        <li><a href="faccoes.html">Facções</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column">
+                    <h4>Suporte Legal</h4>
+                    <ul>
+                        <li><a href="termos.html">Termos de Serviço</a></li>
+                        <li><a href="privacidade.html">Política de Privacidade</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                        <li><a href="sobre.html">Fale Conosco</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-column connect-info-col">
+                    <h4>Conecte-se</h4>
+                    <div class="social-links-list">
+                        <a href="URL_DISCORD" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+                        <a href="URL_YOUTUBE" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+                        <a href="URL_INSTAGRAM" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+                    </div>
+                    <p class="mtasa-ip">
+                        <i class="fas fa-server"></i> IP: mtasa://seu-ip-aqui:22003
+                    </p>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2025 Lux Roleplay. Todos os direitos reservados. | Conteúdo protegido pela Lei nº 9.610/98.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

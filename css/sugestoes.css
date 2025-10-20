@@ -1,0 +1,73 @@
+.sugestoes-section {
+  max-width: 700px;
+  margin: 60px auto;
+  padding: 3rem;
+  background: rgba(10, 10, 10, 0.9);
+  border: 2px solid #00ff88;
+  border-radius: 15px;
+  box-shadow: 0 0 30px rgba(0, 255, 136, 0.3);
+  text-align: center;
+  color: #00ff88;
+}
+
+.sugestoes-section h2 {
+  font-size: 2em;
+  color: #00ffaa;
+  margin-bottom: 10px;
+}
+
+.sugestoes-section p {
+  color: #9affd6;
+  margin-bottom: 25px;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input, textarea {
+  background: #0b0b0b;
+  border: 1px solid #00ff88;
+  border-radius: 8px;
+  padding: 12px;
+  color: #00ff88;
+  font-size: 1em;
+  transition: all 0.3s ease;
+}
+
+input:focus, textarea:focus {
+  border-color: #00ffaa;
+  box-shadow: 0 0 12px #00ffaa;
+}
+
+button {
+  background: #00ff88;
+  color: #000;
+  font-weight: bold;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  text-transform: uppercase;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: #00ffaa;
+  box-shadow: 0 0 20px #00ffaa;
+}
+
+#statusMsg {
+  margin-top: 15px;
+  font-weight: 600;
+}
+
+.success {
+  color: #00ff88;
+}
+
+.error {
+  color: #ff4d4d;
+}

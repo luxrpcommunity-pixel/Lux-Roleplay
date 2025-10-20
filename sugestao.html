@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LUX Roleplay — Sugestões</title>
+
+  <link rel="stylesheet" href="css/global.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/sugestoes.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+</head>
+<body>
+   <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo.png" alt="Logo Lux Roleplay" class="header-logo"> 
+            </div>
+            <nav>
+                <ul>
+                    <a href="perfil.html">
+                            <i class="fas fa-user-circle"></i> Perfil
+                        </a>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="forum.html"><i class="fas fa-comments"></i> Fórum</a></li>
+                    <li><a href="loja.html"><i class="fas fa-box-open"></i> Loja</a></li>
+                    <li><a href="regras.html"><i class="fas fa-info-circle"></i> Regras</a></li>
+                    <li><a href="novato.html"><i class="fas fa-book"></i> Guia</a></li>
+                    <li><a href="faccoes.html"><i class="fas fa-shield-alt"></i> Facções</a></li>
+                    <li><a href="sobre.html"><i class="fas fa-envelope"></i> Sobre</a></li>
+                    <li class="nav-login">
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+  <main class="container">
+    <section class="sugestoes-section">
+      <h2><i class="fas fa-lightbulb"></i> Envie sua Sugestão</h2>
+      <p>Nos ajude a melhorar o servidor com suas ideias!</p>
+
+      <form id="sugestaoForm">
+        <input type="text" id="nome" placeholder="Seu nome no jogo" required>
+        <input type="text" id="titulo" placeholder="Título da sugestão" required>
+        <textarea id="mensagem" rows="5" placeholder="Descreva sua sugestão..." required></textarea>
+        <button type="submit"><i class="fas fa-paper-plane"></i> Enviar Sugestão</button>
+      </form>
+
+      <div id="statusMsg"></div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 Lux Roleplay. Todos os direitos reservados.</p>
+    </div>
+  </footer>
+
+  <script src="js/sugestoes.js"></script>
+</body>
+</html>

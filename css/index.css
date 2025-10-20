@@ -1,0 +1,406 @@
+/* Refinamento da Seção Principal */
+main {
+    padding: 2rem 0;
+}
+
+/* ------------------------------------------------------------------- */
+/* NOVOS ESTILOS DO CARROSSEL (SUBSTITUIU o .hero) */
+/* ------------------------------------------------------------------- */
+
+/* CONTAINER PRINCIPAL DO CARROSSEL */
+.carousel-container {
+    max-width: 100%;
+    margin: 0 auto 3rem;
+    overflow: hidden; /* Garante que apenas o slide atual seja visível */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    position: relative;
+    color: #fff;
+}
+
+/* SLIDER (FAIXA) QUE CONTÉM TODOS OS ITENS */
+.carousel-slider {
+    display: flex;
+    /* Faz a transição de slide ser suave (ajuste o tempo se quiser mais rápido/lento) */
+    transition: transform 0.8s ease-in-out; 
+    width: 500%; /* 5 slides * 100% */
+}
+
+/* ITEM INDIVIDUAL DO SLIDE */
+.carousel-item {
+    width: 20%; /* 100% / 5 slides = 20% */
+    height: 500px;
+    background-size: cover;
+    background-position: center;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Camada escura/gradiente sobre a imagem para destacar o texto */
+.carousel-item::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.3), rgba(0, 0, 0, 0.7));
+    border-radius: 12px;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+    max-width: 800px;
+}
+
+.hero-content h2 {
+    font-size: 2.0rem;
+    margin-bottom: 1.5rem;
+    font-weight: 700;
+    text-shadow: 2px 2px 6px rgba(0, 0, 0, 0.9);
+}
+
+.hero-content p {
+    font-size: 1.3rem;
+    margin-bottom: 2.5rem;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.7);
+}
+
+.connect-info {
+    /* CORREÇÃO: Botões lado a lado */
+    display: flex;
+    flex-direction: row; 
+    justify-content: center; /* Centraliza botões e IP */
+    align-items: center;
+    flex-wrap: wrap; /* Quebra linha em telas pequenas */
+    gap: 15px;
+    margin-bottom: 2rem;
+}
+
+/* Estilos de Botão Harmonizados e Modernizados */
+.btn {
+    padding: 0.8rem 2rem; /* REDUÇÃO: Diminui o padding para reduzir o tamanho */
+    text-transform: uppercase;
+    font-weight: 700;
+    border-radius: 50px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    letter-spacing: 1px;
+    font-size: 1rem; /* Tamanho padrão */
+    /* MAX-WIDTH: Evita que o botão cresça demais horizontalmente */
+    max-width: 220px; 
+    width: 100%; /* Garante que use o espaço disponível */
+}
+
+.btn-whitelist {
+    background-color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    color: #fff;
+    /* Removendo a box-shadow laranja para manter a consistência do tema verde */
+    box-shadow: 0 4px 15px rgba(52, 202, 39, 0.4); 
+}
+
+.btn-whitelist:hover {
+    background-color: transparent;
+    color: var(--primary-color);
+    box-shadow: none;
+}
+
+.btn-connect {
+    background-color: transparent;
+    border: 2px solid #fff;
+    color: #fff;
+}
+
+.btn-connect:hover {
+    background-color: #fff;
+    color: #333;
+}
+
+.btn-discord {
+    background-color: #7289da; /* Azul Discord */
+    border: 2px solid #7289da;
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center; /* Centraliza ícone e texto */
+    gap: 10px;
+}
+
+.btn-discord:hover {
+    background-color: #5b6fb5;
+    border-color: #5b6fb5;
+    color: #fff;
+}
+
+.server-ip {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #fff;
+    padding: 0.8rem 1.5rem;
+    border-radius: 5px;
+    font-weight: 600;
+    border: 1px dashed rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(5px);
+}
+
+/* Indicadores de Slide (Bolinhas) */
+.carousel-dots {
+    /* MUDANÇA: Move para o topo */
+    position: absolute;
+    top: 20px; 
+    bottom: auto; 
+    /* Mantém centralizado horizontalmente */
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+    display: flex;
+    gap: 10px;
+    padding: 10px 20px; /* Adiciona padding para não grudar na borda */
+    background-color: rgba(0, 0, 0, 0.4); /* Fundo sutil para melhor visibilidade */
+    border-radius: 25px;
+}
+
+.carousel-dots .dot {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.5);
+    border-radius: 50%;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.carousel-dots .dot.active {
+    background-color: var(--primary-color);
+    transform: scale(1.2);
+}
+
+/* ------------------------------------------------------------------- */
+/* FIM DOS ESTILOS DO CARROSSEL */
+/* ------------------------------------------------------------------- */
+
+
+/* NOVO: Estilo do Divisor Neon (CORREÇÃO DE MARGEM) */
+.divider-neon {
+    width: 80%;
+    max-width: 1000px;
+    height: 3px;
+    /* Ajuste de margem para separar bem o conteúdo */
+    margin: 5rem auto; 
+    background: var(--primary-color); /* Neon verde */
+    box-shadow: 0 0 15px var(--primary-color); /* Efeito de brilho */
+    border-radius: 50%; /* Faz a linha parecer mais suave/energética */
+}
+/* FIM: Estilo do Divisor Neon */
+
+
+/* 2. Seção de Status: Visual Mais Limpo e Organizado (AJUSTE DE MARGEM) */
+.server-status {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    background-color: var(--secondary-color);
+    padding: 3rem 2rem; /* Aumenta o padding vertical */
+    border-radius: 12px;
+    margin-bottom: 5rem; /* Aumenta a margem inferior para dar mais espaço */
+    border-left: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+
+    /* Animação de entrada suave da seção inteira */
+    animation: fadeIn 1s ease-out forwards;
+}
+
+/* Define a animação de fade-in (aparecer gradualmente) */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.status-item {
+    text-align: center;
+    /* Transição suave para os efeitos de hover */
+    transition: transform 0.3s ease-in-out, box-shadow 0.3s ease-in-out;
+}
+
+/* Efeito de brilho e movimento ao passar o mouse */
+.status-item:hover {
+    transform: translateY(-5px); /* Move o item 5px para cima */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4); /* Adiciona uma sombra mais forte */
+}
+
+.status-item i {
+    font-size: 2.5rem;
+    margin-bottom: 0.8rem;
+    color: var(--primary-color);
+}
+
+.status-item h3 {
+    font-size: 1.2rem;
+    color: #fff;
+}
+
+/* Animação de pulso para o ícone de status online */
+.status-item:first-child i {
+    animation: pulse 2s infinite;
+}
+
+/* Define a animação de pulso */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.05); /* Aumenta o tamanho em 5% no meio da animação */
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* 3. Features: Cartões de Destaque com Efeito (AJUSTE DE MARGEM) */
+.features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    margin-bottom: 5rem; /* Aumenta a margem inferior */
+}
+
+.feature-item {
+    background-color: var(--secondary-color);
+    padding: 2.5rem;
+    border-radius: 12px;
+    text-align: center;
+    border: 1px solid #444;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.feature-item:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.feature-item i {
+    font-size: 3.5rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+/* 4. Galeria: Layout de Grade e Efeitos (AJUSTE DE MARGEM) */
+.gallery {
+    text-align: center;
+    margin-top: 5rem; /* Aumenta a margem superior */
+    margin-bottom: 5rem; /* Aumenta a margem inferior */
+}
+
+.gallery h2 {
+    margin-bottom: 2rem;
+}
+
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+}
+
+.gallery-grid img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    border-radius: 8px;
+    border: none;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.gallery-grid img:hover {
+    transform: scale(1.03);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Seção de Testemunhos: Estilo inspirado no Discord (AJUSTE DE MARGEM) */
+.testimonials {
+    text-align: center;
+    margin-top: 5rem; /* Aumenta a margem superior */
+    background-color: var(--secondary-color);
+    padding: 3rem;
+    border-radius: 12px;
+    box-shadow: 0 -5px 15px rgba(0, 0, 0, 0.2);
+}
+
+.testimonials h2 {
+    margin-bottom: 2rem;
+}
+
+.testimonial-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+    align-items: center;
+}
+
+.testimonial-item {
+    background-color: #2c2f33; /* Cor de fundo de um card do Discord */
+    padding: 1.5rem;
+    border-radius: 8px;
+    border-left: 4px solid #7289da; /* Cor da borda azul do Discord */
+    max-width: 700px;
+    width: 100%;
+    text-align: left;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.testimonial-item:hover {
+    transform: translateY(-5px);
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 1rem;
+}
+
+.profile-avatar {
+    width: 50px;
+    height: 50px;
+    border-radius: 50%; /* Deixa a foto redonda */
+    border: 2px solid #7289da;
+    object-fit: cover;
+}
+
+.profile-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.username {
+    font-weight: 700;
+    color: #fff;
+    font-size: 1.1em;
+}
+
+.discord-tag {
+    color: #b9bbbe; /* Cor da tag do Discord */
+    font-size: 0.9em;
+}
+
+.testimonial-item p {
+    font-style: italic;
+    margin: 0;
+    color: #dcdcdc; /* Cor do texto da mensagem */
+    line-height: 1.6;
+}
+

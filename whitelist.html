@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Whitelist - Lux Roleplay</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/whitelist.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body class="body-whitelist">
+    <div class="background-overlay"></div>
+
+    <main class="whitelist-container">
+        
+        <a href="index.html" class="btn-back"><i class="fas fa-arrow-left"></i> Voltar ao Site</a>
+
+        <!-- Exibição para quem não está logado -->
+        <div class="whitelist-box" id="whitelist-login-required">
+            <i class="fas fa-lock logo-icon" style="color: #00ff88;"></i>
+            <h2>Acesso Restrito — Login Necessário</h2>
+            <p>Para iniciar sua entrevista na Whitelist, é necessário estar logado com sua conta do Lux Roleplay.</p>
+            <p>Use seu nome de usuário e senha criados no site para acessar.</p>
+            <a href="perfil.html" class="btn-primary"><i class="fas fa-user"></i> Ir para Login</a>
+        </div>
+
+        <!-- Conteúdo da whitelist -->
+        <div id="whitelist-content-wrapper" class="hidden">
+
+            <div class="whitelist-box" id="whitelist-start">
+                <i class="fas fa-gem logo-icon"></i>
+                <h2>Início do Processo de Whitelist</h2>
+                <p>Seja bem-vindo(a), <strong id="logged-in-username">Player</strong>!</p>
+                <p>Para garantir a qualidade do nosso Roleplay, você passará por uma entrevista de 30 perguntas, divididas em 6 etapas.</p>
+
+                <div class="input-group">
+                    <input type="text" id="nome-sobrenome" placeholder="Nome e Sobrenome" required>
+                    <input type="text" id="usuario-logado" placeholder="Usuário" readonly>
+                    <input type="tel" id="whatsapp-num" placeholder="Seu WhatsApp (Ex: 5511987654321)" required>
+                </div>
+
+                <button id="start-quiz" class="btn-primary"><i class="fas fa-microphone"></i> Iniciar Entrevista</button>
+            </div>
+
+            <!-- Parte do quiz -->
+            <div class="whitelist-quiz hidden" id="whitelist-quiz">
+                <div class="quiz-header">
+                    <div class="quiz-progress-bar">
+                        <div class="progress-fill" style="width: 0%;"></div>
+                    </div>
+                    <p class="quiz-status">Pergunta <span id="current-question-number">1</span> de 30</p>
+                </div>
+
+                <div class="quiz-stage-indicator">
+                    Etapa: <span id="current-stage">1</span> de 6
+                </div>
+
+                <div class="quiz-question-card">
+                    <h3>Pergunta RP - Cenário: <span id="scenario-title">[Cenário 1: Crime Simples]</span></h3>
+                    <p id="question-text">Em um beco escuro, você encontra uma pessoa desmaiada com um colar de ouro visível. O que você faz?</p>
+
+                    <div class="microphone-status-area">
+                        <div class="mic-icon-box">
+                            <i class="fas fa-microphone-alt" id="mic-icon"></i>
+                            <span id="mic-status">Pronto para gravar sua resposta...</span>
+                            <span id="timer">00:00</span>
+                        </div>
+                        <div class="control-buttons">
+                            <button class="btn-control hidden" id="review-button" title="Revisar Áudio"><i class="fas fa-play"></i></button>
+                            <button class="btn-record" id="record-button"><i class="fas fa-play"></i> Gravar Resposta</button>
+                            <button class="btn-next hidden" id="next-button">Próxima Pergunta <i class="fas fa-arrow-right"></i></button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Fim da whitelist -->
+            <div class="whitelist-box hidden" id="whitelist-end">
+                <i class="fab fa-whatsapp success-icon-end"></i>
+                <h2>Entrevista Concluída!</h2>
+                <p>Suas respostas foram gravadas e enviadas para avaliação. O resultado será enviado via <strong>WhatsApp</strong>.</p>
+
+                <div class="result-placeholder">
+                    <p><strong>Status:</strong> <span id="final-status">Preparando Redirecionamento...</span></p>
+                    <p><strong>Próxima Ação:</strong> Salvar Contato e Confirmar no WhatsApp.</p>
+                </div>
+
+                <button class="btn-whatsapp" id="go-to-whatsapp"><i class="fab fa-whatsapp"></i> Finalizar e Receber Resultado</button>
+                <a href="index.html" class="btn-secondary">Voltar à Home</a>
+            </div>
+
+        </div>
+    </main>
+
+
+
+    <!-- Script principal da whitelist -->
+    <script src="js/whitelist.js"></script>
+</body>
+</html>

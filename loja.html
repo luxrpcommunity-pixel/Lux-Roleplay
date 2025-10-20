@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loja - Lux Roleplay</title>
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/loja.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+
+    
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo.png" alt="Logo Lux Roleplay" class="header-logo"> 
+            </div>
+            <nav>
+                <ul>
+                    <a href="perfil.html">
+                            <i class="fas fa-user-circle"></i> Perfil
+                        </a>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                    <li><a href="forum.html"><i class="fas fa-comments"></i> Fórum</a></li>
+                    <li><a href="loja.html"><i class="fas fa-box-open"></i> Loja</a></li>
+                    <li><a href="regras.html"><i class="fas fa-info-circle"></i> Regras</a></li>
+                    <li><a href="novato.html"><i class="fas fa-book"></i> Guia</a></li>
+                    <li><a href="faccoes.html"><i class="fas fa-shield-alt"></i> Facções</a></li>
+                    <li><a href="sobre.html"><i class="fas fa-envelope"></i> Sobre</a></li>
+                    <li class="nav-login">
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+
+    <main class="container">
+        <section>
+            <h2>Adquirir Pontos de Vantagem (PV)</h2>
+            <div class="pv-section">
+                <div class="store-item pv-item">
+                    <i class="fas fa-coins"></i>
+                    <h3>Compre PV para o seu Roleplay</h3>
+                    <p>Com os Pontos de Vantagem, você pode adquirir itens e serviços exclusivos que não estão disponíveis com a moeda do jogo.</p>
+                    
+                    <div class="pv-options">
+                        <p class="quick-options-title">Escolha uma opção rápida:</p>
+                        <div class="quick-options">
+                            <button class="btn-quick" data-pv="5000">5.000 PV</button>
+                            <button class="btn-quick" data-pv="25000">25.000 PV</button>
+                            <button class="btn-quick" data-pv="100000" data-bonus="true">Pacote de Impulso: 100.000 PV (+10% Bônus)</button>
+                        </div>
+    
+                        <div class="pv-slider-container">
+                            <label for="pv-slider">Ou escolha uma quantidade:</label>
+                            <input type="range" id="pv-slider" name="pv-slider" min="1000" max="1000000" step="1000">
+                        </div>
+    
+                        <div class="pv-details">
+                            <p id="selected-pv">PVs: 0</p>
+                            <p id="total-price">Total: R$ 0,00</p>
+                        </div>
+                    </div>
+    
+                    <button id="btn-confirm-pv" class="btn-buy">Confirmar Compra</button>
+                </div>
+            </div>
+        </section>
+
+        <section class="benefits-section">
+            <h2>Benefícios Exclusivos</h2>
+            <div class="store-items-grid">
+                <div class="store-item benefit-item" data-item="jbl" data-price="25.00" data-pv="25000">
+                    <div class="item-icon">
+                        <img src="https://i.imgur.com/8Qj8j0K.png" alt="Ícone de uma JBL portátil">
+                    </div>
+                    <h3>JBL Portátil</h3>
+                    <p>Leve a música com você! Permite reproduzir músicas do YouTube para todos por perto. (Mensal)</p>
+                    <p class="price-display">R$ 25,00</p>
+                    <button class="btn-buy btn-buy-benefit">Comprar</button>
+                </div>
+    
+                <div class="store-item benefit-item" data-item="pedagio" data-price="10.00" data-pv="10000">
+                    <div class="item-icon">
+                        <img src="https://i.imgur.com/eQnK28H.png" alt="Ícone de um pedágio grátis">
+                    </div>
+                    <h3>Pedágio Grátis</h3>
+                    <p>Chega de filas! Passe por todos os pedágios da cidade sem pagar a taxa. (Mensal)</p>
+                    <p class="price-display">R$ 10,00</p>
+                    <button class="btn-buy btn-buy-benefit">Comprar</button>
+                </div>
+    
+                <div class="store-item benefit-item" data-item="fome-sede" data-price="5.00" data-pv="5000">
+                    <div class="item-icon">
+                        <img src="https://i.imgur.com/qE8Z90M.png" alt="Ícone de metabolismo reduzido">
+                    </div>
+                    <h3>Metabolismo RP</h3>
+                    <p>Reduz a velocidade com que sua fome e sede caem. Viva o seu RP com mais tranquilidade. (Mensal)</p>
+                    <p class="price-display">R$ 5,00</p>
+                    <button class="btn-buy btn-buy-benefit">Comprar</button>
+                </div>
+            </div>
+        </section>
+    
+        <div id="payment-modal" class="payment-options">
+            <h3>Finalizar Compra</h3>
+            <p id="payment-item-details"></p>
+            <p id="payment-price-details"></p>
+    
+            <div class="payment-buttons">
+                <button class="btn-payment" data-method="pix"><img src="https://i.imgur.com/Qk2gqVl.png" alt="Ícone do Pix"> Pix</button>
+                <button class="btn-payment" data-method="credit-card"><img src="https://i.imgur.com/o7b9K7T.png" alt="Ícone de cartão de crédito"> Cartão</button>
+                <button class="btn-payment" data-method="mercadopago"><img src="https://i.imgur.com/n6t1lC3.png" alt="Ícone do Mercado Pago"> Mercado Pago</button>
+                <button class="btn-payment" data-method="paypal"><img src="https://i.imgur.com/c40Y51N.png" alt="Ícone do PayPal"> PayPal</button>
+            </div>
+            <button id="btn-close-modal" class="btn-buy">Fechar</button>
+            <p class="warning">O pagamento será processado em uma nova página segura. Seus itens e benefícios serão entregues automaticamente no jogo.</p>
+        </div>
+    
+        <section class="store-footer-info">
+            <h3>Nossas Diretrizes de Responsabilidade</h3>
+            <p>1. <strong>Foco no Roleplay:</strong> Todos os itens e benefícios foram cuidadosamente selecionados para complementar a experiência de Roleplay, nunca para dar vantagens injustas em combate ou em situações que quebrem a imersão.</p>
+            <p>2. <strong>Equilíbrio:</strong> Os preços e benefícios são balanceados para que o jogo continue justo e divertido para todos, independentemente de fazerem compras na loja.</p>
+            <p>3. <strong>Transparência:</strong> Todos os valores e descrições estão explícitos. Não há taxas ocultas. Você recebe exatamente o que comprou.</p>
+            <p>4. <strong>Suporte:</strong> Em caso de qualquer problema com a compra, nosso suporte via Discord estará pronto para ajudar.</p>
+        </section>
+    </main>
+
+    <footer>
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-column brand-info">
+                <div class="logo">
+                    <i class="fas fa-gem"></i> 
+                    <h3>Lux Roleplay</h3>
+                </div>
+                <p>Mergulhe em uma experiência de roleplay única e construa sua história.</p>
+            </div>
+
+            <div class="footer-column">
+                <h4>Navegação</h4>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="forum.html">Fórum</a></li>
+                    <li><a href="regras.html">Regras</a></li>
+                    <li><a href="faccoes.html">Facções</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Suporte Legal</h4>
+                <ul>
+                    <li><a href="termos.html">Termos de Serviço</a></li>
+                    <li><a href="privacidade.html">Política de Privacidade</a></li>
+                    <li><a href="faq.html">FAQ</a></li>
+                    <li><a href="sobre.html">Fale Conosco</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column connect-info-col">
+                <h4>Conecte-se</h4>
+                <div class="social-links-list">
+                    <a href="URL_DISCORD" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+                    <a href="URL_YOUTUBE" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+                    <a href="URL_INSTAGRAM" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+                </div>
+                <p class="mtasa-ip">
+                    <i class="fas fa-server"></i> IP: mtasa://seu-ip-aqui:22003
+                </p>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>&copy; 2025 Lux Roleplay. Todos os direitos reservados. | Conteúdo protegido pela Lei nº 9.610/98.</p>
+        </div>
+    </div>
+</footer>
+
+    <script src="js/loja.js"></script>
+</body>
+</html>

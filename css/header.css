@@ -1,0 +1,522 @@
+/* ========================================================================= */
+/* --- 0. VARIÁVEIS DE TEMA --- */
+/* ========================================================================= */
+:root {
+    /* Cor de Destaque / Neon (MANTIDO O VERDE) */
+    --primary-color: #00ff99; 
+    /* Cor de Hover (Mantido o Preto/Zero, mas usarei um cinza escuro no hover para contraste) */
+    --hover-color: #000000; 
+    /* Fundo do Header/Footer/Cards (Índigo Escuro) */
+    --secondary-color: #16182a; 
+    /* Fundo Principal da Página (Azul Quase Preto) */
+    --bg-color: #0d0e1b;       
+    /* Cores de Texto e Sombra */
+    --text-color: #ffffff;
+    --link-color: #ffffff;
+    --shadow-dark: rgba(0, 0, 0, 0.7); /* Sombra para profundidade */
+}
+
+/* ========================================================================= */
+/* --- 1. ESTILOS GLOBAIS / RESET E PERFORMANCE --- */
+/* ========================================================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent; 
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: 'Poppins', sans-serif;
+    line-height: 1.6;
+    min-height: 100vh;
+    transition: opacity 0.4s ease;
+    opacity: 1; 
+}
+
+h1, h2, h3, h4, h5, h6 {
+    font-weight: 700; 
+    color: var(--text-color); 
+    /* BRILHO REMOVIDO: Apenas uma sombra discreta de texto escuro */
+    text-shadow: 1px 1px 2px var(--shadow-dark); 
+}
+
+a {
+    color: var(--link-color);
+    text-decoration: none;
+    position: relative;
+    transition: all 0.3s ease;
+    will-change: color; 
+}
+
+a::after {
+    content: '';
+    position: absolute;
+    bottom: -3px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--primary-color);
+    transition: width 0.3s ease;
+}
+
+a:hover {
+    color: var(--primary-color);
+    /* BRILHO REMOVIDO */
+    text-shadow: none; 
+}
+
+a:hover::after {
+    width: 100%;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 2rem;
+}
+
+
+
+
+/* ========================================================================= */
+/* --- 2. HEADER (CABEÇALHO) GERAL --- */
+/* ========================================================================= */
+header {
+    background-color: var(--secondary-color);
+    padding: 1.2rem 0; /* Padding sutil, mais limpo */
+    box-shadow: 0 4px 12px var(--shadow-dark);
+    position: sticky; /* Se for fixo no topo, use 'fixed' ou 'sticky' */
+    top: 0;
+    z-index: 1000;
+}
+
+header .container {
+    /* Layout principal: Logo | Nav | Auth-Button */
+    display: flex;
+    justify-content: space-between; 
+    align-items: center; /* Alinha tudo verticalmente no centro */
+    gap: 20px;
+}
+
+
+/* ========================================================================= */
+/* --- LOGO --- */
+/* ========================================================================= */
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 12px; 
+}
+
+.header-logo {
+    height: 60px; /* Altura reduzida para um visual mais profissional e menos invasivo */
+    width: auto;
+    vertical-align: middle;
+}
+
+.logo h1 {
+    margin: 0;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    color: var(--primary-color); 
+    text-shadow: 1px 1px 2px var(--shadow-dark);
+}
+
+
+
+
+/* ========================================================================= */
+/* --- NAVEGAÇÃO PRINCIPAL (MENU) --- */
+/* ========================================================================= */
+header nav {
+    /* Permite que a navegação preencha o espaço central entre logo e botão de perfil */
+    flex-grow: 1; 
+    display: flex; /* Garante que a nav fique alinhada no centro, se houver espaço */
+    justify-content: center;
+}
+
+header nav ul {
+    list-style: none;
+    display: flex;
+    margin: 0;
+    padding: 0;
+    gap: 2rem; /* Espaçamento entre os links */
+}
+
+header nav a {
+    /* Estilo do texto dos links */
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.95rem; /* Um pouco menor para ser mais elegante */
+    color: var(--text-color);
+    display: flex;
+    align-items: center;
+    gap: 6px; /* Espaçamento reduzido entre texto e ícone */
+    padding: 0.5rem 0;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+header nav a i {
+    /* Estilo dos ícones */
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    transition: color 0.3s ease;
+}
+
+header nav a:hover {
+    color: var(--primary-color);
+    text-shadow: none;
+}
+
+header nav a:hover i {
+    color: var(--primary-color); 
+    transform: none; /* Remove a animação de subir, deixando mais elegante */
+}
+
+
+/* ========================================================================= */
+/* --- BOTÃO DE PERFIL/LOGIN (CANTO DIREITO) --- */
+/* ========================================================================= */
+.header-auth {
+    display: flex;
+    align-items: center;
+}
+
+.header-auth .nav-login-btn {
+    /* Estilo de botão "Call to Action" (CTA) sutil */
+    font-weight: 700; 
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    color: var(--primary-color); 
+    background-color: transparent;
+    border: 2px solid var(--primary-color);
+    padding: 0.6rem 1.2rem;
+    border-radius: 8px; /* Borda mais suave */
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.3s ease;
+}
+
+.header-auth .nav-login-btn i {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    transition: none;
+}
+
+.header-auth .nav-login-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--secondary-color); /* Texto branco/escuro sobre fundo colorido */
+    box-shadow: 0 4px 10px rgba(0, 255, 255, 0.4); /* Sombra mais sutil */
+}
+
+.header-auth .nav-login-btn:hover i {
+    color: var(--secondary-color); 
+}
+
+
+
+
+
+
+
+
+
+
+
+
+/* ========================================================================= */
+/* --- 3. ESTILOS DA SEÇÃO DE REGRAS (ACORDEÃO) --- */
+/* ========================================================================= */
+.rules-main-container {
+    background: linear-gradient(145deg, var(--secondary-color), #121424); 
+    padding: 3.5rem;
+    border-radius: 16px;
+    box-shadow: 0 0 20px var(--shadow-dark);
+    /* BRILHO REMOVIDO: Borda sutil */
+    border: 1px solid rgba(255, 255, 255, 0.1); 
+}
+
+.rules-main-container h2 {
+    text-align: center;
+    font-size: 2.5rem;
+    text-transform: uppercase;
+    /* BRILHO REMOVIDO: Apenas sombra escura */
+    text-shadow: 1px 1px 2px var(--shadow-dark); 
+    margin-bottom: 3rem;
+}
+
+.accordion-header {
+    background-color: #20233d; 
+    color: var(--text-color);
+    padding: 1.5rem 2rem;
+    cursor: pointer;
+    font-weight: 700;
+    border-radius: 8px;
+    margin: 15px 0;
+    box-shadow: 0 4px 8px var(--shadow-dark);
+    border: 1px solid #353a5e; 
+    transition: all 0.3s ease;
+    will-change: background-color, transform, box-shadow; 
+}
+
+.accordion-header:hover {
+    background-color: #2b3053;
+    transform: translateY(-3px); 
+    /* BRILHO REMOVIDO: Apenas sombra de profundidade */
+    box-shadow: 0 5px 15px var(--shadow-dark); 
+}
+
+.accordion-header.active {
+    background-color: var(--primary-color);
+    color: #000; 
+    /* BRILHO REMOVIDO: Apenas sombra de profundidade */
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.5); 
+    transform: none;
+}
+
+.accordion-header.active i {
+    color: #000;
+    transform: rotate(90deg);
+}
+
+.accordion-header i {
+    font-size: 1.3rem;
+    margin-right: 15px;
+    color: var(--primary-color);
+    transition: transform 0.3s ease;
+}
+
+.accordion-content {
+    display: none;
+    background-color: var(--bg-color);
+    padding: 2rem 3rem;
+    border-radius: 0 0 12px 12px;
+    box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.4); 
+}
+
+/* Estilos de listas e subcategorias */
+.accordion-content h4 {
+    color: var(--primary-color);
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700;
+}
+
+.accordion-content ol, .accordion-content ul {
+    list-style-type: none;
+    padding-left: 0;
+}
+
+.accordion-content li {
+    margin-bottom: 1rem;
+    position: relative;
+    padding-left: 1.5rem;
+    color: #ccc;
+}
+
+.accordion-content li::before {
+    content: '»'; 
+    color: var(--primary-color);
+    font-weight: bold;
+    display: inline-block;
+    width: 1em;
+    margin-left: -1em;
+    position: absolute;
+    left: 0;
+    font-size: 1.2em;
+}
+
+.accordion-content ol li {
+    counter-increment: rule-counter;
+}
+
+.accordion-content ol li::before {
+    content: counter(rule-counter) ".";
+    color: var(--primary-color);
+    font-weight: bold;
+    position: absolute;
+    left: 0;
+    top: 0;
+}
+
+/* ========================================================================= */
+/* --- 4. ESTILOS DA SEÇÃO DE LOJA --- */
+/* ========================================================================= */
+
+.store-items-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 40px; 
+}
+
+.store-item {
+    background: linear-gradient(145deg, var(--secondary-color), #20233d); 
+    padding: 40px;
+    border-radius: 12px;
+    text-align: center;
+    box-shadow: 0 8px 16px var(--shadow-dark);
+    /* BRILHO REMOVIDO: Borda sutil */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    will-change: transform, box-shadow; 
+}
+
+.store-item:hover {
+    transform: translateY(-8px); 
+    /* BRILHO REMOVIDO: Apenas sombra de profundidade */
+    box-shadow: 0 10px 25px var(--shadow-dark);
+}
+
+.pv-item i {
+    font-size: 4em; 
+    color: var(--primary-color);
+    margin-bottom: 20px;
+    /* BRILHO REMOVIDO */
+    text-shadow: none; 
+}
+
+.store-item h3 {
+    font-size: 1.7em;
+    color: var(--text-color); 
+    /* BRILHO REMOVIDO: Apenas sombra escura */
+    text-shadow: 1px 1px 2px var(--shadow-dark);
+    margin-bottom: 10px;
+}
+
+.store-item p {
+    color: #b0b0b0;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+.price-display {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--primary-color);
+    /* Fundo discreto e sem brilho */
+    background-color: rgba(var(--primary-color), 0.15); 
+    padding: 5px 15px;
+    border-radius: 5px;
+    display: inline-block;
+    border: 1px solid var(--primary-color);
+    margin-top: 15px;
+}
+
+/* Slider de PVs */
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    background: var(--primary-color);
+    cursor: pointer;
+    border-radius: 50%;
+    border: 3px solid var(--text-color);
+    transition: background-color 0.3s ease;
+    /* BRILHO REMOVIDO */
+    box-shadow: none; 
+}
+
+/* Botão de Compra */
+.btn-buy {
+    background-color: var(--primary-color);
+    color: #000; 
+    padding: 14px 35px;
+    border-radius: 50px;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+    /* BRILHO REMOVIDO: Apenas sombra discreta */
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.4); 
+    border: none;
+    cursor: pointer;
+    will-change: background-color, transform, box-shadow; 
+}
+
+.btn-buy:hover {
+    background-color: var(--hover-color); /* Note: --hover-color is currently #000000. It's better to use a slightly darker green or gray for hover here, e.g., #00cc80 or #333. */
+    transform: scale(1.05); 
+    /* BRILHO REMOVIDO: Apenas sombra de profundidade */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.5); 
+}
+
+/* ========================================================================= */
+/* --- 5. ESTILOS DO FOOTER --- */
+/* ========================================================================= */
+footer {
+    background-color: var(--secondary-color);
+    text-align: center;
+    padding: 2rem 0; 
+    margin-top: 4rem;
+    box-shadow: 0 -4px 15px var(--shadow-dark);
+}
+
+footer p {
+    margin: 0;
+    font-size: 0.9rem;
+    color: rgba(240, 240, 240, 0.7);
+}
+
+/* ========================================================================= */
+/* --- 6. RESPONSIVIDADE --- */
+/* ========================================================================= */
+@media (max-width: 1024px) {
+    header nav ul {
+        gap: 1.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    header .container {
+        flex-direction: column;
+        gap: 15px;
+    }
+    
+    header nav ul {
+        gap: 1.5rem;
+        justify-content: center;
+        flex-wrap: wrap;
+    }
+
+    .rules-main-container {
+        padding: 2rem 1rem;
+    }
+    
+    .store-items-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 1rem;
+    }
+    
+    .logo h1 {
+        font-size: 1.5rem;
+    }
+    
+    .accordion-header {
+        padding: 1rem 1.2rem;
+        font-size: 0.9rem;
+    }
+    
+    .accordion-content {
+        padding: 1rem 1.5rem;
+    }
+}
+
+
+
+
+

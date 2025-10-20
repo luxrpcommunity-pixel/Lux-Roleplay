@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUX Roleplay — Perfil</title>
+  <link rel="stylesheet" href="css/global.css" />
+  <link rel="stylesheet" href="css/header.css" />
+  <link rel="stylesheet" href="css/perfil.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  <!-- 🔷 Cabeçalho -->
+  <header>
+    <div class="container">
+      <div class="logo">
+        <img src="img/logo.png" alt="Logo Lux Roleplay" class="header-logo" />
+      </div>
+      <nav>
+        <ul>
+          <li><a href="perfil.html"><i class="fas fa-user-circle"></i> Perfil</a></li>
+          <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+          <li><a href="forum.html"><i class="fas fa-comments"></i> Fórum</a></li>
+          <li><a href="loja.html"><i class="fas fa-box-open"></i> Loja</a></li>
+          <li><a href="regras.html"><i class="fas fa-info-circle"></i> Regras</a></li>
+          <li><a href="novato.html"><i class="fas fa-book"></i> Guia</a></li>
+          <li><a href="faccoes.html"><i class="fas fa-shield-alt"></i> Facções</a></li>
+          <li><a href="sobre.html"><i class="fas fa-envelope"></i> Sobre</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- 🔷 Conteúdo principal -->
+  <main class="container">
+
+    <!-- 🔹 LOGIN -->
+    <section id="authSection" class="auth-section">
+      <h2 class="section-title">Acesse sua Conta Lux</h2>
+      <p class="section-subtitle">Use seu nome de usuário e senha para entrar.</p>
+
+      <div class="auth-box">
+        <input type="text" id="username" placeholder="Usuário" />
+        <input type="password" id="password" placeholder="Senha" />
+        <button id="btnLogin">Entrar</button>
+
+        <p>Ainda não tem conta? <a href="register.html">Crie uma agora</a>.</p>
+        <div id="login_msg"></div>
+      </div>
+    </section>
+
+    <!-- 🔹 PERFIL -->
+    <section id="profileSection" class="profile-section" style="display:none;">
+      <div class="profile-header">
+        <img src="img/avatar_default.png" alt="Avatar" class="profile-avatar" id="userAvatar" />
+        <div class="profile-info">
+          <h2 id="userName" class="profile-username">Usuário</h2>
+          <p class="profile-rank"><i class="fas fa-star"></i> Membro Ativo</p>
+          <button id="btnEditProfile" class="btn-edit-profile">
+            <i class="fas fa-cog"></i> Configurações
+          </button>
+        </div>
+      </div>
+
+      <div class="profile-actions">
+        <a href="denuncia.html" class="btn-action primary"><i class="fas fa-gavel"></i> Denúncia</a>
+        <a href="sugestao.html" class="btn-action secondary"><i class="fas fa-lightbulb"></i> Sugestão</a>
+        <button id="btnLogout" class="btn-logout"><i class="fas fa-sign-out-alt"></i> Sair</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 🔷 Modal base invisível (carregado dinamicamente) -->
+  <div id="modalContainer"></div>
+
+  <!-- 🔷 Rodapé -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-column brand-info">
+          <div class="logo">
+            <i class="fas fa-gem"></i>
+            <h3>Lux Roleplay</h3>
+          </div>
+          <p>Mergulhe em uma experiência de roleplay única e construa sua história.</p>
+        </div>
+        <div class="footer-column">
+          <h4>Navegação</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="forum.html">Fórum</a></li>
+            <li><a href="regras.html">Regras</a></li>
+            <li><a href="faccoes.html">Facções</a></li>
+          </ul>
+        </div>
+        <div class="footer-column connect-info-col">
+          <h4>Conecte-se</h4>
+          <div class="social-links-list">
+            <a href="URL_DISCORD" target="_blank"><i class="fab fa-discord"></i> Discord</a>
+            <a href="URL_YOUTUBE" target="_blank"><i class="fab fa-youtube"></i> YouTube</a>
+            <a href="URL_INSTAGRAM" target="_blank"><i class="fab fa-instagram"></i> Instagram</a>
+          </div>
+          <p class="mtasa-ip"><i class="fas fa-server"></i> IP: mtasa://seu-ip-aqui:22003</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>&copy; 2025 Lux Roleplay. Todos os direitos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>

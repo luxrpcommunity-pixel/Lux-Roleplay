@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enviar Denúncia - Lux Roleplay</title>
+
+    <link rel="stylesheet" href="css/global.css">
+    <link rel="stylesheet" href="css/index.css">
+    <link rel="stylesheet" href="css/header.css">
+    <link rel="stylesheet" href="css/forum.css"> 
+    <link rel="stylesheet" href="css/forms.css"> 
+    <link rel="stylesheet" href="css/notifications.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+
+    <style>
+        .response-box {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 600;
+            display: none;
+        }
+        .response-success {
+            background: rgba(50, 255, 100, 0.15);
+            border: 1px solid #34ca27;
+            color: #34ca27;
+        }
+        .response-error {
+            background: rgba(255, 60, 60, 0.15);
+            border: 1px solid #ff5555;
+            color: #ff7777;
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="logo">
+            <img src="img/logo.png" alt="Logo Lux Roleplay" class="header-logo"> 
+        </div>
+        <nav>
+            <ul>
+                <a href="perfil.html"><i class="fas fa-user-circle"></i> Perfil</a>
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="forum.html"><i class="fas fa-comments"></i> Fórum</a></li>
+                <li><a href="loja.html"><i class="fas fa-box-open"></i> Loja</a></li>
+                <li><a href="regras.html"><i class="fas fa-info-circle"></i> Regras</a></li>
+                <li><a href="novato.html"><i class="fas fa-book"></i> Guia</a></li>
+                <li><a href="faccoes.html"><i class="fas fa-shield-alt"></i> Facções</a></li>
+                <li><a href="sobre.html"><i class="fas fa-envelope"></i> Sobre</a></li>
+            </ul>
+        </nav>
+    </div>
+</header>
+
+<main class="container">
+    <section class="form-section">
+        <h2 class="section-title"><i class="fas fa-gavel"></i> Formulário de Denúncia</h2>
+        <p class="section-subtitle">Use este formulário para reportar infrações de regras. <strong>Provas são obrigatórias</strong>.</p>
+
+        <div class="alert-box login-required-alert" id="loginAlert" style="display:none;">
+            <p><i class="fas fa-exclamation-triangle"></i> Você precisa estar logado para enviar uma denúncia.</p>
+            <a href="perfil.html" class="btn-alert-action">Fazer Login Agora</a>
+        </div>
+
+        <form method="POST" class="main-form" enctype="multipart/form-data" id="denunciaForm">
+            
+            <div class="form-group">
+                <label for="nomeInfrator"><i class="fas fa-user-slash"></i> Nome do Jogador Infrator (RP)</label>
+                <input type="text" id="nomeInfrator" name="nomeInfrator" placeholder="Ex: John_Doe ou ID do infrator" required>
+            </div>
+
+            <div class="form-group">
+                <label for="regraViolada"><i class="fas fa-exclamation-circle"></i> Regra Violada</label>
+                <select id="regraViolada" name="regraViolada" required>
+                    <option value="" disabled selected>Selecione a regra principal violada</option>
+                    <option value="antirp">Anti-Roleplay (Anti-RP)</option>
+                    <option value="combatlog">Combat Logging</option>
+                    <option value="powergaming">Power Gaming (PG)</option>
+                    <option value="cheating">Uso de Cheats/Hacks</option>
+                    <option value="outra">Outra (Detalhar no relato)</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="relato"><i class="fas fa-pen-alt"></i> Relato Detalhado do Ocorrido</label>
+                <textarea id="relato" name="relato" rows="6" placeholder="Descreva o que aconteceu em detalhes (Data, Hora, Local e a Ação do Infrator)" required></textarea>
+            </div>
+            
+            <div class="form-group file-group">
+                <label for="provas"><i class="fas fa-paperclip"></i> Anexar Provas (Imagens ou Vídeos)</label>
+                <input type="file" id="provas" name="provas[]" accept="image/*,video/*" multiple required>
+                <p class="file-info">Formatos aceitos: Imagem (.jpg, .png) ou Vídeo (.mp4, .webm). Máximo 3 arquivos.</p>
+            </div>
+
+            <div class="form-group checkbox-group">
+                <input type="checkbox" id="confirmaRegras" name="confirmaRegras" required>
+                <label for="confirmaRegras">Eu confirmo que li e entendi as regras de denúncia e que forneci provas válidas.</label>
+            </div>
+            
+            <button type="submit" class="btn-submit"><i class="fas fa-upload"></i> Enviar Denúncia para Análise</button>
+
+            <div id="responseBox" class="response-box"></div>
+        </form>
+        
+        <p class="back-link"><a href="forum.html"><i class="fas fa-arrow-left"></i> Voltar para o Fórum</a></p>
+    </section>
+</main>
+
+<footer>
+    <div class="container">
+        <div class="footer-bottom">
+            <p>&copy; 2025 Lux Roleplay. Todos os direitos reservados.</p>
+        </div>
+    </div>
+</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const form = document.getElementById("denunciaForm");
+    const responseBox = document.getElementById("responseBox");
+    const user = JSON.parse(localStorage.getItem("luxUser"));
+
+    // Exige login
+    if (!user) {
+        document.getElementById("loginAlert").style.display = "block";
+        form.style.display = "none";
+        return;
+    }
+
+    form.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        responseBox.style.display = "none";
+
+        const formData = new FormData(form);
+        formData.append("user_id", user.id || 0);
+
+        try {
+            const res = await fetch("api/enviar_denuncia.php", { method: "POST", body: formData });
+            const text = await res.text();
+
+            let data;
+            try {
+                data = JSON.parse(text);
+            } catch {
+                throw new Error("Erro no servidor:\n" + text);
+            }
+
+            responseBox.textContent = data.message;
+            responseBox.style.display = "block";
+            responseBox.className = data.status === "success" 
+                ? "response-box response-success" 
+                : "response-box response-error";
+
+            if (data.status === "success") form.reset();
+
+        } catch (err) {
+            responseBox.textContent = "❌ Erro ao enviar denúncia: " + err.message;
+            responseBox.style.display = "block";
+            responseBox.className = "response-box response-error";
+        }
+    });
+});
+</script>
+
+</body>
+</html>
